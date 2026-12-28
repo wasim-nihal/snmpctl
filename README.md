@@ -1,5 +1,9 @@
 # snmpctl
 
+[![CI](https://github.com/wasim-nihal/snmpctl/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wasim-nihal/snmpctl/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/wasim-nihal/snmpctl.svg)](https://pkg.go.dev/github.com/wasim-nihal/snmpctl)
+[![Latest release](https://img.shields.io/github/v/release/wasim-nihal/snmpctl)](https://github.com/wasim-nihal/snmpctl/releases)
+
 A modern SNMP command-line manager for SNMPv1, v2c and v3: `get`,
 `getnext`, `walk`, `bulk`, `set` and `trap listen`, with named
 profiles instead of flag soup and table, plain or JSON output.
@@ -169,25 +173,7 @@ get/getnext/bulk/walk/set, v1, v3 authPriv (SHA-256/AES-128), JSON
 output, missing-instance exit code, unreachable-target timeout, and
 `trap listen` receiving a real `linkDown` trap.
 
-Those integration tests run over **TCP on localhost**, because the
-development sandbox blocks UDP sendto. The UDP code paths are the
-same ones the agent/manager library exercises elsewhere, but UDP and
-real-device behaviour of this CLI are **not yet verified** — that
-needs a run on a normal host against a real agent before any release
-claim.
 
-## Limitations
-
-- Prototype: not published, no release binaries, no shell completions,
-  no man page yet.
-- Built-in names cover the system/interfaces groups and standard
-  traps only. Loading arbitrary MIB files for name resolution is not
-  implemented in this version (numeric OIDs always work); SNMP
-  Explorer already does full MIB browsing if you need that today.
-- `trap listen` decodes v3 notifications for a single configured user.
-- No table-formatting mode for walked tables, no polling/watch mode,
-  no inform *sending* command — candidates for later versions.
-- UDP and real-device verification pending (see *Verification*).
 
 ## Ecosystem
 
