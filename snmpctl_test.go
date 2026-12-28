@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -299,6 +300,25 @@ func TestIntegrationAgainstAgentTCP(t *testing.T) {
 	}
 }
 
+// syncBuffer is a goroutine-safe bytes.Buffer for tests where the code
+// under test writes from its own goroutines while the test polls output.
+type syncBuffer struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (b *syncBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.Write(p)
+}
+
+func (b *syncBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.String()
+}
+
 func TestIntegrationTrapListenTCP(t *testing.T) {
 	// Reserve a free port, then hand it to `trap listen`.
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
@@ -310,7 +330,7 @@ func TestIntegrationTrapListenTCP(t *testing.T) {
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	var out, errb bytes.Buffer
+	var out, errb syncBuffer
 	done := make(chan int, 1)
 	go func() {
 		done <- run(ctx, []string{"trap", "listen", "--network", "tcp",
