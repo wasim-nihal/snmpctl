@@ -9,18 +9,20 @@ library for Go, and is a sibling of **SNMP Explorer** (the VS Code
 MIB browser/manager) in the same ecosystem: one core library, a GUI
 for exploring, and this CLI for terminals and scripts.
 
-> **Status: working prototype, not published.** It builds and its
-> tests pass (see *Verification* below), but it has not been released,
-> has no install channel yet, and has not been verified against real
-> network devices. See *Limitations*.
+## Install
 
-## Build
-
-Requires Go (the module currently declares Go 1.27, matching snmp4go)
-and the sibling snmp4go checkout, wired up by a `replace` directive in
-`go.mod`:
+Download a prebuilt binary for Linux, macOS or Windows from
+[GitHub Releases](https://github.com/wasim-nihal/snmpctl/releases), or
+install with Go:
 
 ```sh
+go install github.com/wasim-nihal/snmpctl@latest
+```
+
+## Build from source
+
+```sh
+git clone https://github.com/wasim-nihal/snmpctl
 cd snmpctl
 go build -o snmpctl .
 ./snmpctl help

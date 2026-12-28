@@ -1,4 +1,4 @@
-module snmpctl
+module github.com/wasim-nihal/snmpctl
 
 go 1.27
 
