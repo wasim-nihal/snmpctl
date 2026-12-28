@@ -1,10 +1,8 @@
 # snmpctl demo — captured session
 
-Real output from the built prototype (`snmpctl 0.1.0-dev`), captured
-2026-12-24. The agent is a local snmp4go test agent on TCP
-127.0.0.1:11611 (TCP because the development sandbox blocks UDP
-sendto; see README *Verification*), reached through a `demo` profile
-in a temporary profiles file, so the commands need no host flags.
+Real output from `snmpctl`, captured against a local snmp4go test
+agent on 127.0.0.1:11611, reached through a `demo` profile, so the
+commands need no host flags.
 `sysUpTime` values are the agent's real uptime at capture time.
 
 ## Session
